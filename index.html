@@ -1017,10 +1017,10 @@
       errBox.classList.add('hidden');
 
       if (STATE.db.settings && STATE.db.settings.gasUrl) {
-        await pullFromSpreadsheet(true);
-      }
-
-      const found = STATE.db.users.find(x => String(x.username || '').toLowerCase() === u && String(x.password || '') === p);
+      const found = STATE.db.users.find(x =>
+        String(x.username || '').toLowerCase() === u &&
+        (String(x.password || '') === p || String(x.passwordHash || '') === p)
+      );
       if (!found) {
         errBox.textContent = 'Username atau password salah.';
         errBox.classList.remove('hidden');
@@ -2450,7 +2450,14 @@
         if (Array.isArray(data.products) && data.products.length) STATE.db.products = data.products;
         if (Array.isArray(data.transactions) && data.transactions.length) STATE.db.transactions = data.transactions;
         if (Array.isArray(data.expenses) && data.expenses.length) STATE.db.expenses = data.expenses;
-        if (Array.isArray(data.users) && data.users.length) STATE.db.users = data.users;
+        if (Array.isArray(data.users) && data.users.length) {
+          STATE.db.users = data.users.map(u => {
+            const localUser = STATE.db.users.find(lu => lu.id === u.id || String(lu.username || '').toLowerCase() === String(u.username || '').toLowerCase());
+            return Object.assign({}, localUser || {}, u, {
+              password: u.password || u.passwordHash || (localUser && localUser.password) || ''
+            });
+          });
+        }
         saveDB(true);
           if (STATE.user) {
             const refreshedUser = STATE.db.users.find(u => u.id === STATE.user.id);
