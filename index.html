@@ -248,17 +248,6 @@
             <div id="recent-transactions" class="space-y-2"></div>
           </div>
         </div>
-
-        <!-- KARTU 3: ACC KARYAWAN & MANAJEMEN AKUN -->
-        <div class="card-modern p-5 rounded-3xl space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-navy-800 flex items-center gap-2 text-sm">
-              <i data-lucide="users" class="w-4 h-4 text-electric-500"></i> ACC Karyawan &amp; Manajemen Akun
-            </h3>
-            <span id="pending-acc-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">0 Pending</span>
-          </div>
-          <div id="employees-list" class="space-y-2.5"></div>
-        </div>
       </section>
 
       <!-- VIEW 2: KASIR POS -->
@@ -295,10 +284,14 @@
         </div>
 
         <!-- Bar Akses Cepat Harga (tanpa katalog penuh) -->
-        <div class="card-modern rounded-2xl p-3.5 flex items-center gap-3">
+        <div class="card-modern rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 shrink-0 flex items-center gap-1.5 pl-1">
             <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i> Cepat
           </span>
+          <div class="relative w-full sm:w-56 shrink-0">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="pos-product-search" type="text" oninput="renderPosChips()" placeholder="Cari produk / jasa..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-electric-500 outline-none text-xs font-medium">
+          </div>
           <div id="pos-product-chips" class="flex gap-2 overflow-x-auto pb-0.5 flex-1"></div>
         </div>
 
@@ -544,8 +537,13 @@
 
           <div class="card-modern p-5 rounded-2xl space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-navy-800">Permintaan Akun &amp; Daftar Akun</h3>
-              <span id="settings-date-label" class="text-[11px] text-slate-400"></span>
+              <div>
+                <h3 class="text-sm font-extrabold text-navy-800 flex items-center gap-2">
+                  <i data-lucide="users" class="w-4 h-4 text-electric-500"></i> ACC Karyawan &amp; Manajemen Akun
+                </h3>
+                <span id="settings-date-label" class="text-[11px] text-slate-400"></span>
+              </div>
+              <span id="pending-acc-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">0 Pending</span>
             </div>
             <div id="employees-list" class="space-y-2.5"></div>
           </div>
@@ -1206,12 +1204,20 @@
 
     // ==================== POS KASIR ====================
     function renderPosChips() {
-      document.getElementById('pos-product-chips').innerHTML = STATE.db.products.map(p => `
-        <button type="button" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price}, 1, 'STANDARD')" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-electric-600 hover:text-white text-xs font-semibold border border-slate-200/80 shadow-xs transition flex items-center gap-1.5">
-          <span>${p.name}</span>
-          <span class="px-1.5 py-0.5 rounded-md bg-white/90 text-electric-600 text-[10px] font-extrabold">${rp(p.price)}</span>
-        </button>
-      `).join('');
+      const q = ((document.getElementById('pos-product-search') && document.getElementById('pos-product-search').value) || '').toLowerCase().trim();
+      const filtered = STATE.db.products.filter(p =>
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        (p.category || '').toLowerCase().includes(q)
+      );
+      document.getElementById('pos-product-chips').innerHTML = filtered.length
+        ? filtered.map(p => `
+            <button type="button" onclick="addToCart('${p.name.replace(/'/g, "\\'")}', ${p.price}, 1, 'STANDARD')" class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-electric-600 hover:text-white text-xs font-semibold border border-slate-200/80 shadow-xs transition flex items-center gap-1.5">
+              <span>${p.name}</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-white/90 text-electric-600 text-[10px] font-extrabold">${rp(p.price)}</span>
+            </button>
+          `).join('')
+        : '<span class="text-xs text-slate-400 py-1">Produk tidak ditemukan.</span>';
     }
 
     function addToCart(name, price, qty, type = 'STANDARD', customTotal) {
@@ -2064,9 +2070,9 @@
       const items = trx.items || [];
 
       // 1. NOTA CETAK 55MM — LATAR PUTIH BERSIH TANPA BLOK HITAM
+      // 1. NOTA CETAK 55MM — LATAR PUTIH BERSIH TANPA BLOK HITAM & TANPA LOGO
       document.getElementById('thermal-receipt-area').innerHTML = `
         <div style="text-align:center;border-bottom:1px dashed #334155;padding-bottom:6px;margin-bottom:6px;">
-          ${s.logoData ? `<img src="${s.logoData}" style="height:32px;margin:0 auto 4px;object-fit:contain;">` : ''}
           <div style="font-size:12px;font-weight:bold;letter-spacing:0.5px;color:#0f172a;">${s.storeName}</div>
           <div style="font-size:9px;color:#334155;margin-top:2px;">${s.storeAddress}</div>
           <div style="font-size:9px;color:#0f172a;font-weight:bold;">WA: ${s.storePhone}</div>
