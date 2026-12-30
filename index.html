@@ -161,7 +161,7 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="sync-status-desktop">Tersinkron</span>
           </span>
-          <button onclick="pullFromSpreadsheet()" class="text-blue-300 hover:text-white font-bold">Tarik</button>
+          <button type="button" onclick="pullFromSpreadsheet()" class="text-blue-300 hover:text-white font-bold">Tarik</button>
         </div>
       </div>
       <nav id="sidebar-nav" class="flex-1 p-4 space-y-1.5 overflow-y-auto"></nav>
@@ -173,7 +173,7 @@
             <p class="text-[11px] text-emerald-400">Aktif</p>
           </div>
         </div>
-        <button onclick="logout()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition">
+        <button type="button" onclick="logout()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition">
           <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
         </button>
       </div>
@@ -187,7 +187,7 @@
       </div>
       <div class="flex items-center gap-1.5">
         <span id="sync-status-mobile" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Tersinkron</span>
-        <button onclick="logout()" class="p-1.5 text-rose-400" title="Keluar"><i data-lucide="log-out" class="w-5 h-5"></i></button>
+        <button type="button" onclick="logout()" class="p-1.5 text-rose-400" title="Keluar"><i data-lucide="log-out" class="w-5 h-5"></i></button>
       </div>
     </header>
 
@@ -202,14 +202,14 @@
             <h1 class="text-2xl font-extrabold mt-0.5">Dashboard</h1>
             <p id="dashboard-date-label" class="text-xs text-blue-100/80 mt-0.5"></p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="switchView('pos')" class="px-4 py-2.5 rounded-xl bg-white text-navy-800 text-xs font-bold flex items-center gap-1.5 shadow">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchView('pos')" class="px-4 py-2.5 rounded-xl bg-white text-navy-800 text-xs font-bold flex items-center gap-1.5 shadow">
               <i data-lucide="shopping-cart" class="w-4 h-4"></i> Kasir Baru
             </button>
-            <button onclick="openExpenseModal()" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5">
+            <button type="button" onclick="openExpenseModal()" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1.5">
               <i data-lucide="minus-circle" class="w-4 h-4"></i> Pengeluaran
             </button>
-            <button onclick="openCloseAccountModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-900 text-xs font-extrabold flex items-center gap-1.5 shadow">
+            <button type="button" onclick="openCloseAccountModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-900 text-xs font-extrabold flex items-center gap-1.5 shadow">
               <i data-lucide="lock" class="w-4 h-4"></i> Tutup Akun
             </button>
           </div>
@@ -492,6 +492,11 @@
           </div>
         </div>
 
+        <div id="report-active-account-banner" class="hidden card-modern px-4 py-2.5 rounded-2xl bg-blue-50 border-blue-200 flex items-center justify-between text-xs">
+          <span class="font-bold text-navy-800">Filter Akun: <b id="report-active-account-name" class="text-electric-600"></b></span>
+          <button type="button" onclick="clearReportAccountFilter()" class="px-3 py-1 rounded-lg bg-white border border-blue-200 text-electric-600 font-bold">Tampilkan Semua</button>
+        </div>
+
         <div id="report-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
         <div class="card-modern p-4 rounded-2xl space-y-2.5">
@@ -577,8 +582,8 @@
         </select>
       </div>
       <div class="flex gap-2 justify-end pt-1">
-        <button onclick="closeModal('modal-payment')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
-        <button onclick="submitPartialPayment()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Simpan Pembayaran</button>
+        <button type="button" onclick="closeModal('modal-payment')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
+        <button type="button" onclick="submitPartialPayment()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Simpan Pembayaran</button>
       </div>
     </div>
   </div>
@@ -591,12 +596,12 @@
           <h3 class="text-base font-extrabold text-navy-800">Tutup Akun / Rekap Kas Hari Ini</h3>
           <p id="close-acc-date" class="text-xs text-slate-500"></p>
         </div>
-        <button onclick="closeModal('modal-close-account')" class="text-slate-400 hover:text-navy-800 font-bold text-sm">✕</button>
+        <button type="button" onclick="closeModal('modal-close-account')" class="text-slate-400 hover:text-navy-800 font-bold text-sm">✕</button>
       </div>
       <div id="close-acc-body" class="space-y-4 text-xs"></div>
       <div class="flex gap-2 justify-end pt-2 border-t border-slate-100">
-        <button onclick="closeModal('modal-close-account')" class="px-4 py-2 text-xs font-semibold text-slate-500">Tutup</button>
-        <button onclick="confirmCloseAccount()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+        <button type="button" onclick="closeModal('modal-close-account')" class="px-4 py-2 text-xs font-semibold text-slate-500">Tutup</button>
+        <button type="button" onclick="confirmCloseAccount()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Tutup Akun &amp; Keluar
         </button>
       </div>
@@ -616,8 +621,8 @@
         <input id="ema-amount" type="number" min="0" placeholder="0" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-bold">
       </div>
       <div class="flex gap-2 justify-end pt-1">
-        <button onclick="closeModal('modal-edit-modal-awal')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
-        <button onclick="submitEditModalAwal()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Simpan Modal Awal</button>
+        <button type="button" onclick="closeModal('modal-edit-modal-awal')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
+        <button type="button" onclick="submitEditModalAwal()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Simpan Modal Awal</button>
       </div>
     </div>
   </div>
@@ -646,8 +651,8 @@
         </div>
       </div>
       <div class="flex gap-2 justify-end pt-1">
-        <button onclick="closeModal('modal-edit-account')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
-        <button onclick="submitEditAccount()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Simpan Akun</button>
+        <button type="button" onclick="closeModal('modal-edit-account')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
+        <button type="button" onclick="submitEditAccount()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Simpan Akun</button>
       </div>
     </div>
   </div>
@@ -657,7 +662,7 @@
     <div class="bg-white rounded-2xl w-full max-w-lg p-5 space-y-4 max-h-[90vh] overflow-y-auto fade-in">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-navy-800">Edit Pesanan <span id="edit-ord-inv" class="text-electric-600"></span></h3>
-        <button onclick="closeModal('modal-edit-order')" class="text-slate-400 font-bold">✕</button>
+        <button type="button" onclick="closeModal('modal-edit-order')" class="text-slate-400 font-bold">✕</button>
       </div>
       <input type="hidden" id="edit-ord-id">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -694,8 +699,8 @@
         </div>
       </div>
       <div class="flex gap-2 justify-end pt-1">
-        <button onclick="closeModal('modal-edit-order')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
-        <button onclick="submitEditOrder()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Simpan Perubahan</button>
+        <button type="button" onclick="closeModal('modal-edit-order')" class="px-4 py-2 text-xs font-semibold text-slate-500">Batal</button>
+        <button type="button" onclick="submitEditOrder()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Simpan Perubahan</button>
       </div>
     </div>
   </div>
@@ -705,7 +710,7 @@
     <div class="bg-white rounded-2xl w-full max-w-lg p-5 space-y-4 max-h-[92vh] overflow-y-auto fade-in">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-navy-800">Nota &amp; Invoice Transaksi</h3>
-        <button onclick="closeModal('modal-receipt')" class="text-slate-400 hover:text-navy-800 font-bold text-sm">✕</button>
+        <button type="button" onclick="closeModal('modal-receipt')" class="text-slate-400 hover:text-navy-800 font-bold text-sm">✕</button>
       </div>
 
       <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
@@ -717,14 +722,14 @@
         </button>
       </div>
 
-      <!-- TAB 1: NOTA CETAK 55MM (TANPA BLOK HITAM) -->
+      <!-- TAB 1: NOTA CETAK 55MM -->
       <div id="receipt-tab-print-wrap" class="space-y-3">
         <div id="thermal-receipt-area" class="receipt-preview"></div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="window.print()" class="py-2.5 bg-navy-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+          <button type="button" onclick="window.print()" class="py-2.5 bg-navy-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
             <i data-lucide="printer" class="w-4 h-4"></i> Print 55mm
           </button>
-          <button onclick="printBluetoothThermal()" class="py-2.5 bg-electric-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+          <button type="button" onclick="printBluetoothThermal()" class="py-2.5 bg-electric-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
             <i data-lucide="bluetooth" class="w-4 h-4"></i> Bluetooth
           </button>
         </div>
@@ -735,7 +740,7 @@
         <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
           <div id="customer-invoice-area" class="bg-white min-w-[560px]"></div>
         </div>
-        <button onclick="downloadCustomerInvoiceJPG()" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg">
+        <button type="button" onclick="downloadCustomerInvoiceJPG()" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg">
           <i data-lucide="download" class="w-4 h-4"></i> Download Invoice Pelanggan (JPG)
         </button>
       </div>
@@ -758,8 +763,8 @@
         <span id="bn-total-disp">Rp 50.000</span>
       </div>
       <div class="flex gap-2 justify-end">
-        <button onclick="closeModal('modal-banner')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
-        <button onclick="addBannerToCart()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Tambahkan</button>
+        <button type="button" onclick="closeModal('modal-banner')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
+        <button type="button" onclick="addBannerToCart()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Tambahkan</button>
       </div>
     </div>
   </div>
@@ -777,8 +782,8 @@
         <span>Total</span><span id="und-total-disp">Rp 250.000</span>
       </div>
       <div class="flex gap-2 justify-end">
-        <button onclick="closeModal('modal-undangan')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
-        <button onclick="addUndanganToCart()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Tambahkan</button>
+        <button type="button" onclick="closeModal('modal-undangan')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
+        <button type="button" onclick="addUndanganToCart()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Tambahkan</button>
       </div>
     </div>
   </div>
@@ -793,8 +798,8 @@
         <input id="man-qty" type="number" value="1" min="1" class="w-full px-3 py-2 border rounded-xl text-sm">
       </div>
       <div class="flex gap-2 justify-end">
-        <button onclick="closeModal('modal-manual')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
-        <button onclick="submitManualItem()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Tambahkan</button>
+        <button type="button" onclick="closeModal('modal-manual')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
+        <button type="button" onclick="submitManualItem()" class="px-4 py-2 bg-electric-500 text-white rounded-xl text-xs font-bold">Tambahkan</button>
       </div>
     </div>
   </div>
@@ -806,8 +811,8 @@
       <input id="exp-desc" type="text" placeholder="Keterangan pengeluaran" class="w-full px-3 py-2 border rounded-xl text-sm">
       <input id="exp-amount" type="number" placeholder="Nominal (Rp)" class="w-full px-3 py-2 border rounded-xl text-sm">
       <div class="flex gap-2 justify-end">
-        <button onclick="closeModal('modal-expense')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
-        <button onclick="submitExpense()" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">Simpan</button>
+        <button type="button" onclick="closeModal('modal-expense')" class="px-3 py-2 text-xs text-slate-500">Batal</button>
+        <button type="button" onclick="submitExpense()" class="px-4 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold">Simpan</button>
       </div>
     </div>
   </div>
@@ -840,7 +845,8 @@
         { id: 'PRD-4', name: 'Print Warna', category: 'Dokumen', unit: 'lembar', price: 2000, notes: '' }
       ],
       transactions: [],
-      expenses: []
+      expenses: [],
+      updatedAt: 0
     };
 
     const STATE = {
@@ -850,10 +856,13 @@
       unpaidCollapsed: false,
       collapsedOrderDates: {},
       collapsedReportDates: {},
+      reportAccountFilter: '',
       empRecapMode: 'DAILY',
       editOrderItems: [],
       lastReceiptTrx: null,
-      chart: null
+      chart: null,
+      syncTimer: null,
+      isSyncing: false
     };
 
     function loadDB() {
@@ -866,15 +875,78 @@
           users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : JSON.parse(JSON.stringify(DEFAULT_DB.users)),
           products: Array.isArray(parsed.products) ? parsed.products : JSON.parse(JSON.stringify(DEFAULT_DB.products)),
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          updatedAt: Number(parsed.updatedAt || 0)
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_DB));
       }
     }
 
-    function saveDB() {
+    function saveDB(skipPush = false) {
+      STATE.db.updatedAt = Date.now();
       localStorage.setItem(DB_KEY, JSON.stringify(STATE.db));
+      if (!skipPush && STATE.db.settings && STATE.db.settings.gasUrl) {
+        pushBackupToSpreadsheet().catch(() => {});
+      }
+    }
+
+    async function pushBackupToSpreadsheet() {
+      const url = (STATE.db.settings && STATE.db.settings.gasUrl || '').trim();
+      if (!url || STATE.isSyncing) return;
+      try {
+        STATE.isSyncing = true;
+        setSyncStatus('Menyimpan...', 'text-amber-300');
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'syncBackup',
+            updatedAt: STATE.db.updatedAt,
+            settings: STATE.db.settings,
+            users: STATE.db.users,
+            products: STATE.db.products,
+            transactions: STATE.db.transactions,
+            expenses: STATE.db.expenses
+          })
+        });
+        setSyncStatus('Tersinkron', 'text-emerald-400');
+      } catch (e) {
+        setSyncStatus('Offline', 'text-slate-400');
+      } finally {
+        STATE.isSyncing = false;
+      }
+    }
+
+    function setSyncStatus(text, colorClass) {
+      ['sync-status-desktop', 'sync-status-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = id === 'sync-status-mobile'
+          ? `text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 font-semibold ${colorClass}`
+          : colorClass;
+      });
+    }
+
+    function startAutoSync() {
+      if (STATE.syncTimer) clearInterval(STATE.syncTimer);
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === DB_KEY && ev.newValue) {
+          STATE.db = loadDB();
+          if (STATE.user) {
+            const refreshedUser = STATE.db.users.find(u => u.id === STATE.user.id);
+            if (refreshedUser) STATE.user = refreshedUser;
+            renderAll();
+          }
+        }
+      });
+      STATE.syncTimer = setInterval(() => {
+        if (STATE.db.settings && STATE.db.settings.gasUrl) {
+          pullFromSpreadsheet(true);
+        }
+      }, 20000);
     }
 
     function rp(n) {
@@ -886,7 +958,6 @@
       return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // Nomor Nota Berurutan: DP-YYYYMMDD-001, 002, dst.
     function peekNextInvoiceNo() {
       const day = todayKeyCompact();
       const seqObj = JSON.parse(localStorage.getItem(INV_SEQ_KEY) || '{}');
@@ -964,6 +1035,7 @@
       document.getElementById('app-wrapper').classList.remove('hidden');
       setupNavigation();
       renderAll();
+      if (STATE.db.settings && STATE.db.settings.gasUrl) pullFromSpreadsheet(true);
       toast(`Selamat datang, ${found.name}!`);
     }
 
@@ -996,6 +1068,7 @@
     function logout() {
       STATE.user = null;
       STATE.cart = [];
+      STATE.reportAccountFilter = '';
       document.getElementById('app-wrapper').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('login-password').value = '';
@@ -1018,14 +1091,14 @@
       if (isAdmin) items.push({ id: 'settings', label: 'Pengaturan', icon: 'settings' });
 
       document.getElementById('sidebar-nav').innerHTML = items.map(it => `
-        <button onclick="switchView('${it.id}')" data-nav="${it.id}" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-700/60 transition">
+        <button type="button" onclick="switchView('${it.id}')" data-nav="${it.id}" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-700/60 transition">
           <span class="flex items-center gap-3"><i data-lucide="${it.icon}" class="w-4 h-4"></i>${it.label}</span>
           ${it.id === 'orders' ? `<span id="nav-badge-orders" class="hidden px-2 py-0.5 text-[10px] font-extrabold bg-rose-500 text-white rounded-full">0</span>` : ''}
         </button>
       `).join('');
 
       document.getElementById('mobile-nav').innerHTML = items.map(it => `
-        <button onclick="switchView('${it.id}')" data-nav="${it.id}" class="relative flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold text-slate-500">
+        <button type="button" onclick="switchView('${it.id}')" data-nav="${it.id}" class="relative flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold text-slate-500">
           <i data-lucide="${it.icon}" class="w-5 h-5"></i>
           <span>${it.label}</span>
           ${it.id === 'orders' ? `<span id="mob-badge-orders" class="hidden absolute -top-0.5 right-1 px-1.5 text-[9px] font-extrabold bg-rose-500 text-white rounded-full">0</span>` : ''}
@@ -1106,7 +1179,6 @@
         : allEntries.filter(e => e.userName === STATE.user.name);
       const todayEntries = visibleEntries.filter(e => e.date === today);
 
-      // Pisahkan omzet hari ini per akun (Karyawan hanya melihat miliknya sendiri)
       const omzetByAccount = {};
       const visibleUsers = isAdmin
         ? STATE.db.users.filter(u => u.status === 'ACTIVE')
@@ -1138,14 +1210,13 @@
           : '<div class="text-slate-400">Rp 0</div>';
       }
 
-      // Modal awal per akun (Karyawan hanya melihat & mengedit modal awalnya sendiri)
       document.getElementById('stat-modal-accounts').innerHTML = visibleUsers.length
         ? visibleUsers.map(u => `
             <div class="flex justify-between items-center gap-2">
               <span class="font-semibold text-slate-700 truncate">${u.name}</span>
               <span class="flex items-center gap-1.5 shrink-0">
                 <b class="font-extrabold text-indigo-700">${rp(u.modalAwal || 0)}</b>
-                <button onclick="openEditModalAwal('${u.id}')" class="px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-[10px] font-bold" title="Edit Modal Awal">Edit</button>
+                <button type="button" onclick="openEditModalAwal('${u.id}')" class="px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-[10px] font-bold" title="Edit Modal Awal">Edit</button>
               </span>
             </div>
           `).join('')
@@ -1489,8 +1560,8 @@
               <td class="py-3 px-4 text-slate-600">${p.category || '-'} / ${p.unit || 'pcs'}</td>
               <td class="py-3 px-4 text-right font-bold text-electric-600">${rp(p.price)}</td>
               <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
-                <button onclick="editProduct('${p.id}')" class="px-2.5 py-1 bg-blue-50 text-electric-600 rounded-lg text-xs font-bold">Edit</button>
-                <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 bg-rose-50 text-rose-600 rounded-lg text-xs font-bold">Hapus</button>
+                <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1 bg-blue-50 text-electric-600 rounded-lg text-xs font-bold">Edit</button>
+                <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 bg-rose-50 text-rose-600 rounded-lg text-xs font-bold">Hapus</button>
               </td>
             </tr>
           `).join('')
@@ -1512,7 +1583,7 @@
             <div class="flex flex-wrap justify-between items-center gap-2 bg-white p-2.5 rounded-xl border border-amber-200">
               <span><b>${u.invoiceNo}</b> • ${u.customerName} <b class="text-rose-600 ml-1">Piutang: ${rp(u.remainingDebt)}</b></span>
               <div class="flex gap-1.5">
-                <button onclick="openPaymentModal('${u.id}')" class="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">Pelunasan</button>
+                <button type="button" onclick="openPaymentModal('${u.id}')" class="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">Pelunasan</button>
               </div>
             </div>
           `).join('')
@@ -1546,7 +1617,7 @@
         const headerRow = `
           <tr class="bg-slate-100/90 border-y border-slate-200">
             <td colspan="5" class="p-0">
-              <button onclick="STATE.collapsedOrderDates['${dateKey}']=!STATE.collapsedOrderDates['${dateKey}']; renderOrders();" class="w-full px-4 py-2.5 flex flex-wrap justify-between items-center gap-2 text-xs font-extrabold text-navy-800 hover:bg-slate-200/60 transition">
+              <button type="button" onclick="STATE.collapsedOrderDates['${dateKey}']=!STATE.collapsedOrderDates['${dateKey}']; renderOrders();" class="w-full px-4 py-2.5 flex flex-wrap justify-between items-center gap-2 text-xs font-extrabold text-navy-800 hover:bg-slate-200/60 transition">
                 <span>${dateKey} (${dayRows.length} Order) ${dayDebt > 0 ? `<span class="text-rose-600 ml-1">• Piutang: ${rp(dayDebt)}</span>` : ''}</span>
                 <span class="text-slate-500 text-[11px]">${col ? 'Expand ▼' : 'Minimize ▲'}</span>
               </button>
@@ -1568,17 +1639,17 @@
               <td class="py-3 px-3 text-right font-extrabold ${debt > 0 ? 'text-rose-600' : 'text-emerald-600'}">${debt > 0 ? rp(debt) : 'Rp 0 (Lunas)'}</td>
               <td class="py-3 px-3 text-center">
                 <div class="inline-flex rounded-lg overflow-hidden border border-slate-200 text-[10px] font-bold">
-                  <button onclick="setOrderStage('${t.id}','Antri')" class="px-2 py-1 ${st === 'Antri' ? 'bg-navy-800 text-white' : 'bg-white text-slate-600'}">Antri</button>
-                  <button onclick="setOrderStage('${t.id}','Proses')" class="px-2 py-1 ${st === 'Proses' ? 'bg-electric-500 text-white' : 'bg-white text-slate-600'}">Proses</button>
-                  <button onclick="setOrderStage('${t.id}','Selesai')" class="px-2 py-1 ${st === 'Selesai' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600'}">Selesai</button>
-                  <button onclick="pickupOrder('${t.id}')" class="px-2 py-1 bg-teal-600 hover:bg-teal-700 text-white">Ambil</button>
+                  <button type="button" onclick="setOrderStage('${t.id}','Antri')" class="px-2 py-1 ${st === 'Antri' ? 'bg-navy-800 text-white' : 'bg-white text-slate-600'}">Antri</button>
+                  <button type="button" onclick="setOrderStage('${t.id}','Proses')" class="px-2 py-1 ${st === 'Proses' ? 'bg-electric-500 text-white' : 'bg-white text-slate-600'}">Proses</button>
+                  <button type="button" onclick="setOrderStage('${t.id}','Selesai')" class="px-2 py-1 ${st === 'Selesai' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600'}">Selesai</button>
+                  <button type="button" onclick="pickupOrder('${t.id}')" class="px-2 py-1 bg-teal-600 hover:bg-teal-700 text-white">Ambil</button>
                 </div>
               </td>
               <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
-                ${debt > 0 ? `<button onclick="openPaymentModal('${t.id}')" class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">Pelunasan</button>` : ''}
-                <button onclick="openEditOrderModal('${t.id}')" class="px-2.5 py-1.5 bg-amber-50 text-amber-700 rounded-xl text-xs font-bold">Edit</button>
-                <button onclick='showReceipt(${JSON.stringify(t).replace(/'/g, "&apos;")})' class="px-2.5 py-1.5 bg-blue-50 text-electric-600 rounded-xl text-xs font-bold">Nota</button>
-                <button onclick="deleteOrder('${t.id}')" class="px-2.5 py-1.5 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold">Hapus</button>
+                ${debt > 0 ? `<button type="button" onclick="openPaymentModal('${t.id}')" class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold">Pelunasan</button>` : ''}
+                <button type="button" onclick="openEditOrderModal('${t.id}')" class="px-2.5 py-1.5 bg-amber-50 text-amber-700 rounded-xl text-xs font-bold">Edit</button>
+                <button type="button" onclick="openReceiptById('${t.id}')" class="px-2.5 py-1.5 bg-blue-50 text-electric-600 rounded-xl text-xs font-bold">Nota</button>
+                <button type="button" onclick="deleteOrder('${t.id}')" class="px-2.5 py-1.5 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold">Hapus</button>
               </td>
             </tr>
           `;
@@ -1648,9 +1719,7 @@
       const t = STATE.db.transactions.find(x => x.id === id);
       if (!t) return;
       const debt = Number(t.remainingDebt || 0);
-      if (debt > 0) {
-        return openPaymentModal(id);
-      }
+      if (debt > 0) return openPaymentModal(id);
       t.status = 'Diambil';
       saveDB();
       toast(`Pesanan ${t.invoiceNo} diambil & dipindah ke Laporan!`);
@@ -1752,6 +1821,11 @@
       renderReports();
     }
 
+    function clearReportAccountFilter() {
+      STATE.reportAccountFilter = '';
+      renderReports();
+    }
+
     function getReportEntries() {
       const entries = [];
       (STATE.db.transactions || []).forEach(t => {
@@ -1818,9 +1892,7 @@
       const t = STATE.db.transactions[idx];
 
       if (Array.isArray(t.paymentHistory) && t.paymentHistory.length > 0 && payIndex >= 0) {
-        const pIdx = payId
-          ? t.paymentHistory.findIndex(p => p.id === payId)
-          : payIndex;
+        const pIdx = payId ? t.paymentHistory.findIndex(p => p.id === payId) : payIndex;
         if (pIdx >= 0 && pIdx < t.paymentHistory.length) {
           const removed = t.paymentHistory.splice(pIdx, 1)[0];
           const removedAmt = Number((removed && removed.amount) || 0);
@@ -1852,8 +1924,19 @@
       const endFilter = (document.getElementById('report-date-end') && document.getElementById('report-date-end').value) || '';
       const allEntries = getReportEntries().filter(e => isAdmin || e.userName === STATE.user.name);
 
+      const banner = document.getElementById('report-active-account-banner');
+      const bannerName = document.getElementById('report-active-account-name');
+      if (banner && bannerName) {
+        if (STATE.reportAccountFilter) {
+          banner.classList.remove('hidden');
+          bannerName.textContent = STATE.reportAccountFilter;
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
       const matchPeriod = (d) => {
-        if (q) return true; // Pencarian pelanggan/nota selalu mencari semua riwayat selama belum dihapus
+        if (q || STATE.reportAccountFilter) return true;
         if (mode === 'DAILY' && dateFilter) return d === dateFilter;
         if (mode === 'MONTHLY' && monthFilter) return d.slice(0, 7) === monthFilter;
         if (mode === 'CUSTOM' && (startFilter || endFilter)) {
@@ -1866,8 +1949,9 @@
 
       const filtered = allEntries.filter(e => {
         const matchDate = matchPeriod(e.date);
+        const matchAccount = !STATE.reportAccountFilter || e.userName === STATE.reportAccountFilter;
         const matchQ = !q || e.invoiceNo.toLowerCase().includes(q) || e.customerName.toLowerCase().includes(q) || e.userName.toLowerCase().includes(q) || e.itemsText.toLowerCase().includes(q);
-        return matchDate && matchQ;
+        return matchDate && matchAccount && matchQ;
       });
 
       const omzet = filtered.reduce((s, e) => s + e.amount, 0);
@@ -1884,7 +1968,6 @@
         <div class="card-modern p-4 rounded-2xl"><p class="text-[11px] text-slate-500">Sisa Piutang</p><p class="text-lg font-extrabold text-amber-600">${rp(totalPiutang)}</p></div>
       `;
 
-      // Rekap per Karyawan (Harian / Bulanan) + Modal Awal
       const todayIso = new Date().toISOString().slice(0, 10);
       const thisMonthIso = todayIso.slice(0, 7);
       const recapEntries = allEntries.filter(e => STATE.empRecapMode === 'MONTHLY' ? e.date.slice(0, 7) === (monthFilter || thisMonthIso) : e.date === (dateFilter || todayIso));
@@ -1892,25 +1975,26 @@
       recapEntries.forEach(e => {
         if (!byUser[e.userName]) {
           const usr = STATE.db.users.find(u => u.name === e.userName);
-          byUser[e.userName] = { name: e.userName, amount: 0, count: 0, modalAwal: Number((usr && usr.modalAwal) || 0), lastDate: e.date };
+          byUser[e.userName] = { name: e.userName, amount: 0, count: 0, modalAwal: Number((usr && usr.modalAwal) || 0) };
         }
         byUser[e.userName].amount += e.amount;
         byUser[e.userName].count += 1;
-        byUser[e.userName].lastDate = e.date || byUser[e.userName].lastDate;
       });
       const empBox = document.getElementById('report-employee-summary');
       const empKeys = Object.keys(byUser);
       empBox.innerHTML = empKeys.length
-        ? empKeys.map(k => `
-            <button onclick="openEmployeeDateReport('${k.replace(/'/g, "\\'")}', '${byUser[k].lastDate || todayIso}')" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-electric-500 hover:text-white border border-blue-200 text-xs font-bold text-navy-800 transition flex items-center gap-2">
-              <span>${byUser[k].name}</span>
-              <span class="px-2 py-0.5 rounded-full bg-white/90 text-electric-600 text-[10px]">${rp(byUser[k].amount)}</span>
-              ${byUser[k].modalAwal > 0 ? `<span class="text-[10px] opacity-75">Modal: ${rp(byUser[k].modalAwal)}</span>` : ''}
-            </button>
-          `).join('')
+        ? empKeys.map(k => {
+            const active = STATE.reportAccountFilter === byUser[k].name;
+            return `
+              <button type="button" onclick="openEmployeeAllReport('${byUser[k].name.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl ${active ? 'bg-electric-600 text-white' : 'bg-blue-50 hover:bg-electric-500 hover:text-white text-navy-800'} border border-blue-200 text-xs font-bold transition flex items-center gap-2">
+                <span>${byUser[k].name}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/90 text-electric-600 text-[10px]">${rp(byUser[k].amount)}</span>
+                ${byUser[k].modalAwal > 0 ? `<span class="text-[10px] opacity-75">Modal: ${rp(byUser[k].modalAwal)}</span>` : ''}
+              </button>
+            `;
+          }).join('')
         : `<span class="text-xs text-slate-400">Belum ada omzet ${STATE.empRecapMode === 'MONTHLY' ? 'bulan ini' : 'hari ini'}.</span>`;
 
-      // Kelompok per tanggal
       const groups = {};
       filtered.forEach(e => {
         const d = e.date || 'Lainnya';
@@ -1927,7 +2011,7 @@
               .reduce((s, x) => s + Number(x.amount || 0), 0);
             return `
               <div class="card-modern rounded-2xl overflow-hidden">
-                <button onclick="STATE.collapsedReportDates['${k}']=!STATE.collapsedReportDates['${k}']; renderReports();" class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs font-extrabold text-navy-800 border-b border-slate-200 transition">
+                <button type="button" onclick="STATE.collapsedReportDates['${k}']=!STATE.collapsedReportDates['${k}']; renderReports();" class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex flex-wrap justify-between items-center gap-2 text-xs font-extrabold text-navy-800 border-b border-slate-200 transition">
                   <span>${k} (${groups[k].length} Entry) • Omzet: <span class="text-emerald-600">${rp(sum)}</span>${dayExp > 0 ? ` • Pengeluaran: <span class="text-rose-600">${rp(dayExp)}</span>` : ''}</span>
                   <span class="text-slate-500 text-xs">${col ? 'Expand ▼' : 'Minimize ▲'}</span>
                 </button>
@@ -1936,13 +2020,13 @@
                     <div>
                       <b>${e.invoiceNo}</b> • ${e.customerName}
                       <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${e.type === 'DP' ? 'bg-amber-100 text-amber-800' : (e.type === 'Pelunasan' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800')}">${e.type}</span>
-                      <button onclick="openEmployeeDateReport('${e.userName.replace(/'/g, "\\'")}', '${k}')" class="ml-1.5 underline font-bold text-electric-600 hover:text-electric-700">${e.userName}</button>
+                      <button type="button" onclick="openEmployeeAllReport('${e.userName.replace(/'/g, "\\'")}')" class="ml-1.5 underline font-bold text-electric-600 hover:text-electric-700">${e.userName}</button>
                       ${e.note ? `<div class="text-[11px] text-slate-400 mt-0.5">${e.note}</div>` : ''}
                     </div>
                     <div class="flex items-center gap-2">
                       <span class="font-extrabold text-emerald-600">${rp(e.amount)}</span>
-                      <button onclick="openReceiptById('${e.trxId}')" class="px-2 py-1 bg-blue-50 text-electric-600 rounded-lg text-[11px] font-bold">Print</button>
-                      ${isAdmin ? `<button onclick="deleteReportEntry('${e.trxId}', '${e.payId || ''}', ${e.payIndex})" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-[11px] font-bold">Hapus</button>` : ''}
+                      <button type="button" onclick="openReceiptById('${e.trxId}')" class="px-2 py-1 bg-blue-50 text-electric-600 rounded-lg text-[11px] font-bold">Print</button>
+                      ${isAdmin ? `<button type="button" onclick="deleteReportEntry('${e.trxId}', '${e.payId || ''}', ${e.payIndex})" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-[11px] font-bold">Hapus</button>` : ''}
                     </div>
                   </div>
                 `).join('')}</div>`}
@@ -1958,10 +2042,14 @@
       showReceipt(trx);
     }
 
-    function openEmployeeDateReport(userName, dateKey) {
-      const entries = getReportEntries().filter(e => e.userName === userName && (!dateKey || e.date === dateKey));
-      const total = entries.reduce((s, e) => s + Number(e.amount || 0), 0);
-      toast(`${userName} (${dateKey || 'Semua'}): ${entries.length} entry • Total ${rp(total)}`);
+    function openEmployeeAllReport(userName) {
+      STATE.reportAccountFilter = STATE.reportAccountFilter === userName ? '' : userName;
+      const modeSel = document.getElementById('report-period-mode');
+      if (modeSel && STATE.reportAccountFilter) modeSel.value = 'ALL';
+      onReportPeriodChange();
+      if (STATE.reportAccountFilter) {
+        toast(`Menampilkan semua transaksi akun ${STATE.reportAccountFilter}`);
+      }
     }
 
     // ==================== TUTUP AKUN & EDIT MODAL AWAL ====================
@@ -2044,7 +2132,14 @@
       const description = document.getElementById('exp-desc').value.trim();
       const amount = Number(document.getElementById('exp-amount').value) || 0;
       if (!description || amount <= 0) return toast('Isi keterangan & nominal!', 'error');
-      STATE.db.expenses.unshift({ id: 'EXP-' + Date.now(), date: new Date().toISOString().slice(0, 10), description, amount });
+      STATE.db.expenses.unshift({
+        id: 'EXP-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        description,
+        amount,
+        userId: STATE.user ? STATE.user.id : 'USR-ADMIN',
+        userName: STATE.user ? STATE.user.name : 'Administrator'
+      });
       saveDB();
       document.getElementById('exp-desc').value = '';
       document.getElementById('exp-amount').value = '';
@@ -2053,7 +2148,7 @@
       toast('Pengeluaran dicatat!');
     }
 
-    // ==================== INVOICE / NOTA (TANPA BLOK HITAM) ====================
+    // ==================== INVOICE / NOTA ====================
     function switchReceiptTab(tab) {
       const isPrint = tab === 'print';
       document.getElementById('receipt-tab-print-wrap').classList.toggle('hidden', !isPrint);
@@ -2069,8 +2164,7 @@
       const dateDisp = trx.timestamp ? new Date(trx.timestamp).toLocaleString('id-ID') : trx.date;
       const items = trx.items || [];
 
-      // 1. NOTA CETAK 55MM — LATAR PUTIH BERSIH TANPA BLOK HITAM
-      // 1. NOTA CETAK 55MM — LATAR PUTIH BERSIH TANPA BLOK HITAM & TANPA LOGO
+      // 1. NOTA CETAK 55MM — TANPA LOGO & TANPA SUBTOTAL
       document.getElementById('thermal-receipt-area').innerHTML = `
         <div style="text-align:center;border-bottom:1px dashed #334155;padding-bottom:6px;margin-bottom:6px;">
           <div style="font-size:12px;font-weight:bold;letter-spacing:0.5px;color:#0f172a;">${s.storeName}</div>
@@ -2095,7 +2189,6 @@
           `).join('')}
         </div>
         <div style="border-top:1px dashed #334155;padding-top:4px;font-size:10px;line-height:1.5;">
-          <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${rp(trx.subtotal)}</span></div>
           ${trx.discount > 0 ? `<div style="display:flex;justify-content:space-between;"><span>Diskon</span><span>-${rp(trx.discount)}</span></div>` : ''}
           <div style="display:flex;justify-content:space-between;font-weight:bold;font-size:12px;border-top:1px solid #0f172a;border-bottom:1px solid #0f172a;padding:3px 0;margin:4px 0;background:#ffffff;color:#0f172a;">
             <span>TOTAL</span><span>${rp(trx.total)}</span>
@@ -2117,12 +2210,12 @@
         </div>
       `;
 
-      // 2. INVOICE PELANGGAN (JPG) — HEADER GRADIEN, NB UANG PAS, OFFSCREEN 600px
+      // 2. INVOICE PELANGGAN (JPG) — LOGO MENYESUAIKAN PROPORSINYA
       document.getElementById('customer-invoice-area').innerHTML = `
         <div style="font-family:'Inter',sans-serif;background:#ffffff;color:#0f172a;min-width:560px;">
           <div style="background:linear-gradient(135deg,#020617 0%,#0f172a 55%,#2563eb 100%);color:#ffffff;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
             <div style="display:flex;gap:12px;align-items:center;">
-              ${s.logoData ? `<img src="${s.logoData}" style="width:48px;height:48px;border-radius:10px;background:#fff;padding:2px;object-fit:contain;">` : ''}
+              ${s.logoData ? `<img src="${s.logoData}" style="width:auto;max-width:120px;height:48px;border-radius:10px;background:#fff;padding:4px 8px;object-fit:contain;">` : ''}
               <div>
                 <div style="font-size:10px;letter-spacing:2px;font-weight:700;color:#93c5fd;text-transform:uppercase;">Official Invoice</div>
                 <div style="font-size:20px;font-weight:800;margin-top:2px;">${s.storeName}</div>
@@ -2271,10 +2364,10 @@
               <p class="text-[11px] text-slate-500">@${u.username} • ${u.role} • Modal Awal: <b class="text-emerald-600">${rp(u.modalAwal || 0)}</b></p>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${u.status === 'PENDING' ? `<button onclick="accEmployee('${u.id}', 'ACTIVE')" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">ACC / Setujui</button>` : ''}
-              ${u.status === 'PENDING' ? `<button onclick="accEmployee('${u.id}', 'REJECTED')" class="px-3 py-1.5 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold">Tolak</button>` : ''}
-              <button onclick="openEditAccountModal('${u.id}')" class="px-3 py-1.5 bg-blue-50 text-electric-600 rounded-xl text-xs font-bold">Edit Akun</button>
-              ${u.role !== 'ADMIN' ? `<button onclick="deleteEmployee('${u.id}')" class="px-3 py-1.5 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold">Hapus</button>` : ''}
+              ${u.status === 'PENDING' ? `<button type="button" onclick="accEmployee('${u.id}', 'ACTIVE')" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">ACC / Setujui</button>` : ''}
+              ${u.status === 'PENDING' ? `<button type="button" onclick="accEmployee('${u.id}', 'REJECTED')" class="px-3 py-1.5 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold">Tolak</button>` : ''}
+              <button type="button" onclick="openEditAccountModal('${u.id}')" class="px-3 py-1.5 bg-blue-50 text-electric-600 rounded-xl text-xs font-bold">Edit Akun</button>
+              ${u.role !== 'ADMIN' ? `<button type="button" onclick="deleteEmployee('${u.id}')" class="px-3 py-1.5 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold">Hapus</button>` : ''}
             </div>
           </div>
         `;
@@ -2331,19 +2424,42 @@
       toast('Konfigurasi Firebase disimpan!');
     }
 
-    async function pullFromSpreadsheet() {
-      const url = document.getElementById('set-gas-url').value.trim() || STATE.db.settings.gasUrl;
+    async function pullFromSpreadsheet(silent = false) {
+      const url = ((document.getElementById('set-gas-url') && document.getElementById('set-gas-url').value) || STATE.db.settings.gasUrl || '').trim();
       STATE.db.settings.gasUrl = url;
-      saveDB();
-      if (!url) return toast('Isi URL Web App /exec terlebih dahulu.', 'warn');
-      toast('Menghubungkan ke Spreadsheet...');
+      saveDB(true);
+      if (!url) {
+        if (!silent) toast('Isi URL Web App /exec terlebih dahulu.', 'warn');
+        return;
+      }
+      if (!silent) toast('Menghubungkan ke Spreadsheet...');
       try {
-        const res = await fetch(`${url}?action=getAppData`);
+        const role = (STATE.user && STATE.user.role) || 'ADMIN';
+        const userId = (STATE.user && STATE.user.id) || 'USR-ADMIN';
+        const res = await fetch(`${url}?action=getAppData&userId=${encodeURIComponent(userId)}&role=${encodeURIComponent(role)}`);
         const data = await res.json();
-        if (data && data.success) toast('Data berhasil ditarik dari Spreadsheet!');
-        else toast('Gagal menarik data dari Spreadsheet.', 'error');
+        if (data && data.success) {
+          if (data.settings) STATE.db.settings = Object.assign({}, STATE.db.settings, data.settings, { gasUrl: url });
+          if (Array.isArray(data.products) && data.products.length) STATE.db.products = data.products;
+          if (Array.isArray(data.transactions) && data.transactions.length) STATE.db.transactions = data.transactions;
+          if (Array.isArray(data.expenses) && data.expenses.length) STATE.db.expenses = data.expenses;
+          if (Array.isArray(data.users) && data.users.length) STATE.db.users = data.users;
+          saveDB(true);
+          if (STATE.user) {
+            const refreshedUser = STATE.db.users.find(u => u.id === STATE.user.id);
+            if (refreshedUser) STATE.user = refreshedUser;
+            renderAll();
+          } else {
+            applyStoreBranding();
+          }
+          setSyncStatus('Tersinkron', 'text-emerald-400');
+          if (!silent) toast('Data berhasil ditarik dari Spreadsheet!');
+        } else if (!silent) {
+          toast('Gagal menarik data dari Spreadsheet.', 'error');
+        }
       } catch (err) {
-        toast('Tidak dapat terhubung ke Spreadsheet.', 'error');
+        setSyncStatus('Offline', 'text-slate-400');
+        if (!silent) toast('Tidak dapat terhubung ke Spreadsheet.', 'error');
       }
     }
 
@@ -2395,6 +2511,7 @@
     }
 
     applyStoreBranding();
+    startAutoSync();
     lucide.createIcons();
   </script>
 </body>
