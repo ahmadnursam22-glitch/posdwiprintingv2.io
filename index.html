@@ -1001,6 +1001,14 @@
       document.getElementById('form-login').classList.toggle('hidden', !isLogin);
       document.getElementById('form-register').classList.toggle('hidden', isLogin);
       document.getElementById('login-error-box').classList.add('hidden');
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-800 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-navy-800 transition';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-800 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-navy-800 transition';
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('login-username').value.trim().toLowerCase();
@@ -1018,27 +1026,11 @@
         errBox.classList.remove('hidden');
         return;
       }
-    function startAutoSync() {
-      if (STATE.syncTimer) clearInterval(STATE.syncTimer);
-      window.addEventListener('storage', (ev) => {
-        if (ev.key === DB_KEY && ev.newValue) {
-          STATE.db = loadDB();
-          if (STATE.user) {
-            const refreshedUser = STATE.db.users.find(u => u.id === STATE.user.id);
-            if (refreshedUser) STATE.user = refreshedUser;
-            renderAll();
-          }
-        }
-      });
-      if (STATE.db.settings && STATE.db.settings.gasUrl) {
-        pullFromSpreadsheet(true);
+      if (found.status === 'PENDING') {
+        errBox.textContent = 'Akun Anda masih menunggu ACC dari Admin.';
+        errBox.classList.remove('hidden');
+        return;
       }
-      STATE.syncTimer = setInterval(() => {
-        if (STATE.db.settings && STATE.db.settings.gasUrl) {
-          pullFromSpreadsheet(true);
-        }
-      }, 15000);
-    }
       if (found.status !== 'ACTIVE') {
         errBox.textContent = 'Akun Anda telah ditolak atau dinonaktifkan oleh Admin.';
         errBox.classList.remove('hidden');
