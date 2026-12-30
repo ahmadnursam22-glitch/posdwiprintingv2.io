@@ -156,12 +156,11 @@
         </div>
       </div>
       <div class="px-4 pt-3">
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-700/60 text-[11px]">
+        <div class="flex items-center justify-center px-3 py-2 rounded-xl bg-slate-900/60 border border-slate-700/60 text-[11px]">
           <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span id="sync-status-desktop">Tersinkron</span>
           </span>
-          <button type="button" onclick="pullFromSpreadsheet()" class="text-blue-300 hover:text-white font-bold">Tarik</button>
         </div>
       </div>
       <nav id="sidebar-nav" class="flex-1 p-4 space-y-1.5 overflow-y-auto"></nav>
@@ -1002,28 +1001,44 @@
       document.getElementById('form-login').classList.toggle('hidden', !isLogin);
       document.getElementById('form-register').classList.toggle('hidden', isLogin);
       document.getElementById('login-error-box').classList.add('hidden');
-      document.getElementById('auth-tab-login').className = isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-800 shadow-sm transition' : 'py-2 rounded-xl text-xs font-bold text-slate-500 transition';
-      document.getElementById('auth-tab-register').className = !isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-800 shadow-sm transition' : 'py-2 rounded-xl text-xs font-bold text-slate-500 transition';
-    }
-
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('login-username').value.trim().toLowerCase();
       const p = document.getElementById('login-password').value;
       const errBox = document.getElementById('login-error-box');
       errBox.classList.add('hidden');
 
-      const found = STATE.db.users.find(x => x.username.toLowerCase() === u && x.password === p);
+      if (STATE.db.settings && STATE.db.settings.gasUrl) {
+        await pullFromSpreadsheet(true);
+      }
+
+      const found = STATE.db.users.find(x => String(x.username || '').toLowerCase() === u && String(x.password || '') === p);
       if (!found) {
         errBox.textContent = 'Username atau password salah.';
         errBox.classList.remove('hidden');
         return;
       }
-      if (found.status === 'PENDING') {
-        errBox.textContent = 'Akun Anda sedang menunggu ACC dari Admin dan belum bisa masuk. Silakan hubungi Admin.';
-        errBox.classList.remove('hidden');
-        return;
+    function startAutoSync() {
+      if (STATE.syncTimer) clearInterval(STATE.syncTimer);
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === DB_KEY && ev.newValue) {
+          STATE.db = loadDB();
+          if (STATE.user) {
+            const refreshedUser = STATE.db.users.find(u => u.id === STATE.user.id);
+            if (refreshedUser) STATE.user = refreshedUser;
+            renderAll();
+          }
+        }
+      });
+      if (STATE.db.settings && STATE.db.settings.gasUrl) {
+        pullFromSpreadsheet(true);
       }
+      STATE.syncTimer = setInterval(() => {
+        if (STATE.db.settings && STATE.db.settings.gasUrl) {
+          pullFromSpreadsheet(true);
+        }
+      }, 15000);
+    }
       if (found.status !== 'ACTIVE') {
         errBox.textContent = 'Akun Anda telah ditolak atau dinonaktifkan oleh Admin.';
         errBox.classList.remove('hidden');
@@ -2435,16 +2450,16 @@
       if (!silent) toast('Menghubungkan ke Spreadsheet...');
       try {
         const role = (STATE.user && STATE.user.role) || 'ADMIN';
-        const userId = (STATE.user && STATE.user.id) || 'USR-ADMIN';
-        const res = await fetch(`${url}?action=getAppData&userId=${encodeURIComponent(userId)}&role=${encodeURIComponent(role)}`);
-        const data = await res.json();
-        if (data && data.success) {
-          if (data.settings) STATE.db.settings = Object.assign({}, STATE.db.settings, data.settings, { gasUrl: url });
-          if (Array.isArray(data.products) && data.products.length) STATE.db.products = data.products;
-          if (Array.isArray(data.transactions) && data.transactions.length) STATE.db.transactions = data.transactions;
-          if (Array.isArray(data.expenses) && data.expenses.length) STATE.db.expenses = data.expenses;
-          if (Array.isArray(data.users) && data.users.length) STATE.db.users = data.users;
-          saveDB(true);
+      const userId = (STATE.user && STATE.user.id) || 'USR-ADMIN';
+      const res = await fetch(`${url}?action=getAppData&userId=${encodeURIComponent(userId)}&role=ADMIN`);
+      const data = await res.json();
+      if (data && data.success) {
+        if (data.settings) STATE.db.settings = Object.assign({}, STATE.db.settings, data.settings, { gasUrl: url });
+        if (Array.isArray(data.products) && data.products.length) STATE.db.products = data.products;
+        if (Array.isArray(data.transactions) && data.transactions.length) STATE.db.transactions = data.transactions;
+        if (Array.isArray(data.expenses) && data.expenses.length) STATE.db.expenses = data.expenses;
+        if (Array.isArray(data.users) && data.users.length) STATE.db.users = data.users;
+        saveDB(true);
           if (STATE.user) {
             const refreshedUser = STATE.db.users.find(u => u.id === STATE.user.id);
             if (refreshedUser) STATE.user = refreshedUser;
