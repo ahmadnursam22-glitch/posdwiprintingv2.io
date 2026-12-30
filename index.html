@@ -215,6 +215,40 @@
           </div>
         </div>
 
+        <!-- KARTU RINGKASAN DASHBOARD -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-modern p-4 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase text-slate-400">Omzet Hari Ini</p>
+            <div id="stat-omzet-accounts" class="mt-2 space-y-1 text-xs"></div>
+          </div>
+          <div class="card-modern p-4 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase text-slate-400">Modal Awal</p>
+            <div id="stat-modal-accounts" class="mt-2 space-y-1 text-xs"></div>
+          </div>
+          <div class="card-modern p-4 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase text-slate-400">Pengeluaran Hari Ini</p>
+            <p id="stat-expense" class="text-xl font-extrabold text-rose-600 mt-1.5">Rp 0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Laba bersih: <b id="stat-net" class="text-emerald-600">Rp 0</b></p>
+          </div>
+          <div class="card-modern p-4 rounded-2xl">
+            <p class="text-[11px] font-bold uppercase text-slate-400">Pesanan Belum Lunas</p>
+            <p id="stat-unpaid" class="text-xl font-extrabold text-amber-600 mt-1.5">0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Aktif / Piutang</p>
+          </div>
+        </div>
+
+        <!-- GRAFIK & TRANSAKSI TERBARU -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="card-modern p-5 rounded-3xl lg:col-span-2">
+            <h3 class="font-bold text-navy-800 text-sm mb-3">Grafik Omzet 7 Hari Terakhir</h3>
+            <div class="h-60"><canvas id="salesChart"></canvas></div>
+          </div>
+          <div class="card-modern p-5 rounded-3xl">
+            <h3 class="font-bold text-navy-800 text-sm mb-3">Transaksi Terbaru</h3>
+            <div id="recent-transactions" class="space-y-2"></div>
+          </div>
+        </div>
+
         <!-- KARTU 3: ACC KARYAWAN & MANAJEMEN AKUN -->
         <div class="card-modern p-5 rounded-3xl space-y-4">
           <div class="flex items-center justify-between">
@@ -224,6 +258,233 @@
             <span id="pending-acc-badge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">0 Pending</span>
           </div>
           <div id="employees-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KASIR POS -->
+      <section id="view-pos" class="hidden space-y-4 fade-in">
+        <div class="card-modern p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy-800">Kasir POS</h2>
+            <p class="text-xs text-slate-500">Pilih produk cepat atau gunakan kalkulator cetak.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openBannerModal()" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-electric-600 text-xs font-bold">+ Banner</button>
+            <button type="button" onclick="openUndanganModal()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">+ Undangan</button>
+            <button type="button" onclick="openManualItemModal()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold">+ Item Manual</button>
+          </div>
+        </div>
+
+        <div id="pos-product-chips" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="card-modern rounded-2xl overflow-hidden lg:col-span-2">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-50 text-slate-500 border-b">
+                <tr>
+                  <th class="py-2.5 px-3 text-left">Item</th>
+                  <th class="py-2.5 px-3 text-center">Qty</th>
+                  <th class="py-2.5 px-3 text-right">Harga</th>
+                  <th class="py-2.5 px-3 text-right">Total</th>
+                  <th class="py-2.5 px-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="cart-items" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="card-modern p-5 rounded-2xl space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-bold text-slate-500 block mb-1">No. Nota</label>
+                <input id="pos-next-invoice" type="text" readonly class="w-full px-3 py-2 border rounded-xl bg-slate-50 font-bold">
+              </div>
+              <div>
+                <label class="font-bold text-slate-500 block mb-1">Pelanggan</label>
+                <input id="cart-customer" type="text" value="Umum" class="w-full px-3 py-2 border rounded-xl font-semibold">
+              </div>
+            </div>
+            <div class="flex justify-between text-slate-500"><span>Subtotal</span><b id="cart-subtotal">Rp 0</b></div>
+            <div>
+              <label class="font-bold text-slate-500 block mb-1">Diskon (Rp)</label>
+              <input id="cart-discount" type="number" min="0" oninput="updateCartTotals()" placeholder="0" class="w-full px-3 py-2 border rounded-xl font-bold">
+            </div>
+            <div class="p-3 rounded-xl bg-navy-800 text-white flex justify-between items-center">
+              <span class="font-bold">TOTAL</span>
+              <span id="cart-total" class="text-base font-extrabold">Rp 0</span>
+            </div>
+            <div>
+              <label class="font-bold text-slate-500 block mb-1">Metode Pembayaran</label>
+              <select id="cart-payment-method" onchange="updateCartTotals()" class="w-full px-3 py-2 border rounded-xl font-bold bg-white">
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
+                <option value="DP">DP (Uang Muka)</option>
+                <option value="Piutang">Piutang</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="font-bold text-slate-500">Uang Dibayar (Rp)</label>
+                <button type="button" onclick="setExactCash()" class="text-electric-600 font-bold">Uang Pas</button>
+              </div>
+              <input id="cart-amount-paid" type="number" min="0" oninput="updateCartTotals()" placeholder="0" class="w-full px-3 py-2 border rounded-xl font-bold">
+            </div>
+            <div class="flex justify-between text-xs"><span id="cart-change-label" class="text-slate-500">Kembalian</span><b id="cart-change" class="text-emerald-600">Rp 0</b></div>
+            <div>
+              <label class="font-bold text-slate-500 block mb-1">Catatan</label>
+              <input id="cart-notes" type="text" placeholder="Opsional" class="w-full px-3 py-2 border rounded-xl">
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="clearCart()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Reset</button>
+              <button type="button" onclick="submitTransaction()" class="py-2.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-extrabold shadow">Simpan &amp; Bayar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PESANAN -->
+      <section id="view-orders" class="hidden space-y-4 fade-in">
+        <div class="card-modern p-4 rounded-2xl bg-amber-50/70 border-amber-200 space-y-2">
+          <button type="button" onclick="STATE.unpaidCollapsed=!STATE.unpaidCollapsed; renderOrders();" class="w-full flex justify-between items-center text-xs font-extrabold text-amber-900">
+            <span id="unpaid-summary-title">Pesanan Belum Lunas (0)</span>
+            <span id="unpaid-summary-toggle">Minimize ▲</span>
+          </button>
+          <div id="unpaid-summary-body" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="card-modern p-4 rounded-2xl flex flex-wrap gap-2">
+          <input id="order-search" type="text" oninput="renderOrders()" placeholder="Cari no. nota / pelanggan..." class="flex-1 min-w-[180px] px-3.5 py-2 border rounded-xl text-xs">
+          <select id="order-status-filter" onchange="renderOrders()" class="px-3 py-2 border rounded-xl text-xs font-bold bg-white">
+            <option value="ALL">Semua Status</option>
+            <option value="PIUTANG">Belum Lunas / Piutang</option>
+            <option value="Antri">Antri</option>
+            <option value="Proses">Proses</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+
+        <div class="card-modern rounded-2xl overflow-x-auto">
+          <table class="w-full text-xs min-w-[680px]">
+            <thead class="bg-slate-50 text-slate-500 border-b">
+              <tr>
+                <th class="py-2.5 px-3 text-left">Nota &amp; Pelanggan</th>
+                <th class="py-2.5 px-3 text-right">Total</th>
+                <th class="py-2.5 px-3 text-right">Piutang</th>
+                <th class="py-2.5 px-3 text-center">Tahap</th>
+                <th class="py-2.5 px-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="orders-list" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 4: INPUT PRODUK -->
+      <section id="view-products" class="hidden space-y-4 fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <form onsubmit="submitProductForm(event)" class="card-modern p-5 rounded-2xl space-y-3 text-xs">
+            <h3 id="product-form-title" class="text-sm font-extrabold text-navy-800">Tambah Produk Baru</h3>
+            <input type="hidden" id="prod-id">
+            <input id="prod-name" type="text" required placeholder="Nama produk / jasa" class="w-full px-3 py-2 border rounded-xl">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="prod-category" type="text" placeholder="Kategori" class="w-full px-3 py-2 border rounded-xl">
+              <input id="prod-unit" type="text" placeholder="Satuan (pcs/m²)" class="w-full px-3 py-2 border rounded-xl">
+            </div>
+            <input id="prod-price" type="number" min="0" required placeholder="Harga (Rp)" class="w-full px-3 py-2 border rounded-xl font-bold">
+            <input id="prod-notes" type="text" placeholder="Catatan (opsional)" class="w-full px-3 py-2 border rounded-xl">
+            <div class="flex gap-2">
+              <button type="button" onclick="resetProductForm()" class="px-3 py-2 rounded-xl bg-slate-100 font-bold">Reset</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-electric-500 text-white font-bold">Simpan Produk</button>
+            </div>
+          </form>
+
+          <div class="card-modern rounded-2xl overflow-x-auto lg:col-span-2">
+            <div class="p-3 border-b">
+              <input id="product-search" type="text" oninput="renderProductsView()" placeholder="Cari produk..." class="w-full px-3 py-2 border rounded-xl text-xs">
+            </div>
+            <table class="w-full text-xs">
+              <thead class="bg-slate-50 text-slate-500 border-b">
+                <tr>
+                  <th class="py-2.5 px-4 text-left">Produk</th>
+                  <th class="py-2.5 px-4 text-left">Kategori</th>
+                  <th class="py-2.5 px-4 text-right">Harga</th>
+                  <th class="py-2.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: LAPORAN PENJUALAN -->
+      <section id="view-reports" class="hidden space-y-4 fade-in">
+        <div class="card-modern p-4 rounded-2xl flex flex-wrap gap-2 items-center">
+          <input id="report-search" type="text" oninput="renderReports()" placeholder="Cari nama pelanggan / nota / kasir (semua tanggal)..." class="flex-1 min-w-[200px] px-3.5 py-2 border rounded-xl text-xs">
+          <select id="report-period-mode" onchange="onReportPeriodChange()" class="px-3 py-2 border rounded-xl text-xs font-bold bg-white">
+            <option value="ALL">Semua Tanggal</option>
+            <option value="DAILY">Harian</option>
+            <option value="MONTHLY">Bulanan</option>
+            <option value="CUSTOM">Rentang</option>
+          </select>
+          <input id="report-date-filter" type="date" onchange="renderReports()" class="hidden px-3 py-2 border rounded-xl text-xs">
+          <input id="report-month-filter" type="month" onchange="renderReports()" class="hidden px-3 py-2 border rounded-xl text-xs">
+          <div id="report-custom-range" class="hidden flex gap-1.5">
+            <input id="report-date-start" type="date" onchange="renderReports()" class="px-2.5 py-2 border rounded-xl text-xs">
+            <input id="report-date-end" type="date" onchange="renderReports()" class="px-2.5 py-2 border rounded-xl text-xs">
+          </div>
+        </div>
+
+        <div id="report-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div class="card-modern p-4 rounded-2xl space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-navy-800 uppercase">Rekap Omzet Akun</h3>
+            <div class="inline-flex p-0.5 rounded-xl bg-slate-100 text-[11px] font-bold">
+              <button type="button" id="emp-recap-daily" onclick="setEmpRecapMode('DAILY')" class="px-3 py-1 rounded-lg bg-white text-navy-800 shadow-sm">Harian</button>
+              <button type="button" id="emp-recap-monthly" onclick="setEmpRecapMode('MONTHLY')" class="px-3 py-1 rounded-lg text-slate-500">Bulanan</button>
+            </div>
+          </div>
+          <div id="report-employee-summary" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="reports-grouped" class="space-y-3"></div>
+      </section>
+
+      <!-- VIEW 6: PENGATURAN -->
+      <section id="view-settings" class="hidden space-y-4 fade-in">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="card-modern p-5 rounded-2xl space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-navy-800">Identitas Toko &amp; Logo</h3>
+            <div class="flex items-center gap-3">
+              <div id="logo-preview-box" class="w-16 h-16 rounded-2xl border bg-slate-50 flex items-center justify-center overflow-hidden shrink-0"></div>
+              <div class="space-y-1.5">
+                <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="text-[11px]">
+                <button type="button" onclick="removeStoreLogo()" class="px-2.5 py-1 bg-rose-50 text-rose-600 rounded-lg font-bold">Hapus Logo</button>
+              </div>
+            </div>
+            <input id="set-name" type="text" placeholder="Nama Toko" class="w-full px-3 py-2 border rounded-xl font-bold">
+            <input id="set-address" type="text" placeholder="Alamat Toko" class="w-full px-3 py-2 border rounded-xl">
+            <input id="set-phone" type="text" placeholder="No. WA" class="w-full px-3 py-2 border rounded-xl">
+            <input id="set-footer" type="text" placeholder="Catatan Footer Nota" class="w-full px-3 py-2 border rounded-xl">
+            <label class="flex items-center gap-2 font-semibold text-slate-700">
+              <input id="set-auto-bt" type="checkbox" class="rounded"> Auto Print Bluetooth setelah simpan
+            </label>
+            <input id="set-gas-url" type="text" placeholder="URL Google Apps Script (/exec)" class="w-full px-3 py-2 border rounded-xl">
+            <textarea id="set-firebase-json" rows="2" placeholder="Firebase Config JSON (opsional)" class="w-full px-3 py-2 border rounded-xl"></textarea>
+            <div class="flex gap-2">
+              <button type="button" onclick="saveFirebaseConfig()" class="px-3 py-2 bg-slate-100 rounded-xl font-bold">Simpan Firebase</button>
+              <button type="button" onclick="saveStoreSettings()" class="flex-1 py-2 bg-electric-500 text-white rounded-xl font-bold">Simpan Pengaturan</button>
+            </div>
+          </div>
+
+          <div class="card-modern p-5 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-navy-800">Permintaan Akun &amp; Daftar Akun</h3>
+              <span id="settings-date-label" class="text-[11px] text-slate-400"></span>
+            </div>
+            <div id="employees-list" class="space-y-2.5"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -824,16 +1085,6 @@
                 <b class="font-extrabold text-indigo-700">${rp(u.modalAwal || 0)}</b>
                 <button onclick="openEditModalAwal('${u.id}')" class="px-1.5 py-0.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-[10px] font-bold" title="Edit Modal Awal">Edit</button>
               </span>
-            </div>
-          `).join('')
-        : '<div class="text-slate-400">Rp 0</div>';
-
-      // Modal awal per akun (Karyawan hanya melihat modal awalnya sendiri)
-      document.getElementById('stat-modal-accounts').innerHTML = visibleUsers.length
-        ? visibleUsers.map(u => `
-            <div class="flex justify-between items-center gap-2">
-              <span class="font-semibold text-slate-700 truncate">${u.name}</span>
-              <b class="font-extrabold text-indigo-700 shrink-0">${rp(u.modalAwal || 0)}</b>
             </div>
           `).join('')
         : '<div class="text-slate-400">Rp 0</div>';
@@ -1589,6 +1840,19 @@
           }).join('')
         : '<div class="card-modern p-8 rounded-2xl text-center text-slate-400 text-xs">Belum ada data laporan sesuai filter.</div>';
     }
+
+    function openReceiptById(trxId) {
+      const trx = STATE.db.transactions.find(t => t.id === trxId);
+      if (!trx) return toast('Nota transaksi tidak ditemukan.', 'error');
+      showReceipt(trx);
+    }
+
+    function openEmployeeDateReport(userName, dateKey) {
+      const entries = getReportEntries().filter(e => e.userName === userName && (!dateKey || e.date === dateKey));
+      const total = entries.reduce((s, e) => s + Number(e.amount || 0), 0);
+      toast(`${userName} (${dateKey || 'Semua'}): ${entries.length} entry • Total ${rp(total)}`);
+    }
+
     // ==================== TUTUP AKUN & EDIT MODAL AWAL ====================
     function openCloseAccountModal() {
       const today = new Date().toISOString().slice(0, 10);
