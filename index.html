@@ -1017,6 +1017,9 @@
       errBox.classList.add('hidden');
 
       if (STATE.db.settings && STATE.db.settings.gasUrl) {
+        await pullFromSpreadsheet(true);
+      }
+
       const found = STATE.db.users.find(x =>
         String(x.username || '').toLowerCase() === u &&
         (String(x.password || '') === p || String(x.passwordHash || '') === p)
