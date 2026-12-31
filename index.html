@@ -2478,8 +2478,18 @@
       if (data && data.success) {
         if (data.settings) STATE.db.settings = Object.assign({}, STATE.db.settings, data.settings, { gasUrl: url });
         if (Array.isArray(data.products) && data.products.length) STATE.db.products = data.products;
-        if (Array.isArray(data.transactions) && data.transactions.length) STATE.db.transactions = data.transactions;
-        if (Array.isArray(data.expenses) && data.expenses.length) STATE.db.expenses = data.expenses;
+        if (Array.isArray(data.transactions)) {
+          STATE.db.transactions = data.transactions.map(t => {
+            if (typeof t.items === 'string') {
+              try { t.items = JSON.parse(t.items); } catch (e) { t.items = []; }
+            } else if (!Array.isArray(t.items) && typeof t.itemsJson === 'string') {
+              try { t.items = JSON.parse(t.itemsJson); } catch (e) { t.items = []; }
+            }
+            if (!Array.isArray(t.items)) t.items = [];
+            return t;
+          });
+        }
+        if (Array.isArray(data.expenses)) STATE.db.expenses = data.expenses;
         if (Array.isArray(data.users) && data.users.length) {
           STATE.db.users = data.users.map(u => {
             const localUser = STATE.db.users.find(lu => lu.id === u.id || String(lu.username || '').toLowerCase() === String(u.username || '').toLowerCase());
