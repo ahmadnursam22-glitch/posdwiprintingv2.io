@@ -1005,6 +1005,20 @@
       }
     }
 
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-800 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-navy-800 transition';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-800 shadow-sm transition'
+        : 'py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-navy-800 transition';
+      document.getElementById('login-error-box').classList.add('hidden');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById('login-username').value.trim().toLowerCase();
@@ -1017,13 +1031,26 @@
       }
 
       const pHash = await sha256Hex(p);
-      const found = STATE.db.users.find(x => {
+      let found = STATE.db.users.find(x => {
         const sameUser = String(x.username || '').toLowerCase() === u;
         if (!sameUser) return false;
         const stored = String(x.password || x.passwordHash || '');
         if (!stored && u === 'admin' && p === 'admin123') return true;
         return stored === p || (pHash && stored.toLowerCase() === pHash.toLowerCase());
       });
+
+      // Fallback darurat untuk akun default admin / admin123
+      if (!found && u === 'admin' && p === 'admin123') {
+        found = STATE.db.users.find(x => String(x.username || '').toLowerCase() === 'admin');
+        if (!found) {
+          found = { id: 'USR-ADMIN', name: 'Administrator', username: 'admin', password: 'admin123', role: 'ADMIN', status: 'ACTIVE', modalAwal: 0 };
+          STATE.db.users.unshift(found);
+        } else {
+          found.status = 'ACTIVE';
+        }
+        saveDB(true);
+      }
+
       if (!found) {
         errBox.textContent = 'Username atau password salah.';
         errBox.classList.remove('hidden');
